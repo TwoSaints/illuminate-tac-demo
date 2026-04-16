@@ -1,4 +1,4 @@
-from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi import FastAPI, File, UploadFile, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from datetime import datetime
 import os
@@ -62,6 +62,16 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    start_time = datetime.now()
+    response = await call_next(request)
+    response_time_ms = (datetime.now() - start_time).total_seconds() * 1000
+    logger.info(
+        f"[REQUEST] {start_time.isoformat()} {request.method} {request.url.path} {response_time_ms:.2f}ms"
+    )
+    return response
 
 # Global app state
 app_start_time = datetime.now()
