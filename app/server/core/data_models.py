@@ -80,3 +80,8 @@ class HealthCheckResponse(BaseModel):
     tables_count: int
     version: str = "1.0.0"
     uptime_seconds: float
+
+# Hello Models
+class HelloResponse(BaseModel):
+    message: str
+    status: str

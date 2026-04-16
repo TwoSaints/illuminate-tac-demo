@@ -32,6 +32,7 @@ from core.data_models import (
     InsightsRequest,
     InsightsResponse,
     HealthCheckResponse,
+    HelloResponse,
     TableSchema,
     ColumnInfo
 )
@@ -238,6 +239,13 @@ async def health_check() -> HealthCheckResponse:
             tables_count=0,
             uptime_seconds=0
         )
+
+@app.get("/hello", response_model=HelloResponse)
+async def hello() -> HelloResponse:
+    """Simple greeting endpoint"""
+    response = HelloResponse(message="Hello from Illuminate AI!", status="ok")
+    logger.info("[SUCCESS] Hello endpoint called")
+    return response
 
 @app.delete("/api/table/{table_name}")
 async def delete_table(table_name: str):
