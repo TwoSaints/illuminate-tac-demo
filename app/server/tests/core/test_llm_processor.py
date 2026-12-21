@@ -1,3 +1,4 @@
+import inspect
 import pytest
 import os
 from unittest.mock import patch, MagicMock
@@ -44,6 +45,8 @@ class TestLLMProcessor:
             assert call_args[1]['model'] == 'gpt-4.1-mini'
             assert call_args[1]['temperature'] == 0.1
             assert call_args[1]['max_tokens'] == 500
+            from openai.resources.chat.completions import Completions
+            inspect.signature(Completions.create).bind(None, **call_args[1])
     
     @patch('core.llm_processor.OpenAI')
     def test_generate_sql_with_openai_clean_markdown(self, mock_openai_class):
@@ -120,8 +123,11 @@ class TestLLMProcessor:
             # Verify the API call parameters
             call_args = mock_client.messages.create.call_args
             assert call_args[1]['model'] == 'claude-3-haiku-20240307'
-            assert call_args[1]['temperature'] == 0.1
             assert call_args[1]['max_tokens'] == 500
+            # anthropic>=2 removed temperature from Messages.create; the call
+            # must bind to the real SDK signature
+            from anthropic.resources.messages import Messages
+            inspect.signature(Messages.create).bind(None, **call_args[1])
     
     @patch('core.llm_processor.Anthropic')
     def test_generate_sql_with_anthropic_clean_markdown(self, mock_anthropic_class):
