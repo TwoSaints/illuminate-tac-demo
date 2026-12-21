@@ -12,8 +12,8 @@ A web application that converts natural language queries to SQL using AI, built 
 
 ## Prerequisites
 
-- Python 3.10+
-- Node.js 18+
+- Python 3.11+
+- Node.js 20.19+ or 22.12+
 - OpenAI API key and/or Anthropic API key
 - 'gh' github cli
 - astral uv
